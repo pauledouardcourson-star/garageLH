@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mon garage</title>
+<meta name="claude:search" content="Page de recherche pour l’inventaire d’un garage : on tape le nom d’un outil ou d’un objet pour savoir dans quel tiroir ou sur quelle étagère il se trouve, ou on affiche la liste complète du rangement. Interface mobile simple, pensée pour un tag NFC. Aussi appelée inventaire d’atelier ou plan de rangement.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mu:#6b6b66;--ac:#c2570c;--ac2:#fbe9dc;--bd:#e3e1da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#232321;--tx:#f0efea;--mu:#9d9c95;--ac:#f08a4b;--ac2:#3a2a1e;--bd:#35342f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171716;--card:#232321;--tx:#f0efea;--mu:#9d9c95;--ac:#f08a4b;--ac2:#3a2a1e;--bd:#35342f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;font:inherit;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+input{width:100%;padding:14px;font:inherit;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-top:10px}
+.loc{display:inline-block;background:var(--ac2);color:var(--ac);font-weight:700;border-radius:8px;padding:2px 9px;font-size:14px}
+.hit{margin-top:6px}mark{background:var(--ac2);color:inherit;border-radius:3px;font-weight:700}
+.mu{color:var(--mu);font-size:14px}ul{margin:6px 0 0;padding-left:18px}
+h2{font-size:15px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;margin:22px 0 0}
+[hidden]{display:none}
+</style>
+</head>
+<body><main>
+<h1>🔧 Mon garage</h1>
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-selected="true">Rechercher</button>
+<button role="tab" id="t2" aria-selected="false">Tout voir</button>
+</div>
+<section id="s1"><input id="q" type="search" placeholder="Ex : perceuse, vis, peinture…" autocomplete="off" autocapitalize="off"><div id="res" class="mu" style="margin-top:10px">Tapez un mot pour trouver où c’est rangé.</div></section>
+<section id="s2" hidden></section>
+</main>
+<script>
+const D={"tiroirs": [{"n": 1, "items": ["vieux matériel elec"]}, {"n": 2, "items": ["verre lumière extérieure", "plexo", "colson"]}, {"n": 3, "items": ["dominos", "attache câbles"]}, {"n": 4, "items": ["interrupteurs elec"]}, {"n": 5, "items": ["rubalise", "fer à souder", "lime acier + pince", "chaine acier"]}, {"n": 6, "items": ["scie à bois", "boite à onglet"]}, {"n": 7, "items": ["disques abrasif pour perçeuse", "chevilles bois"]}, {"n": 8, "items": ["fil électrique", "cordelette", "cordage"]}, {"n": 9, "items": ["fil cloture", "matériel cloture", "pince à lambris"]}, {"n": 10, "items": ["poignées portes", "support tringles", "pièces métalliques", "ruban plastique"]}, {"n": 11, "items": ["pédales", "cadenas", "lumières", "outils velo"]}, {"n": 12, "items": ["chambres à air", "garde boue", "klaxon"]}, {"n": 13, "items": ["petites roue vélo", "sur-selle", "pompes vélo", "accroche vélo"]}, {"n": 14, "items": ["cordage", "fil électrique", "œillet"]}, {"n": 15, "items": ["fil barrière elec", "tendeur fil"]}, {"n": 16, "items": ["clous"]}, {"n": 17, "items": ["vis diverses", "vis crochet", "vis œillet", "clous cuivre"]}, {"n": 18, "items": ["ecrous", "rondelles", "vis bois", "clou cloture"]}, {"n": 19, "items": ["vis petit filetage"]}, {"n": 20, "items": ["longues vis", "chevilles"]}, {"n": 21, "items": ["clefs", "mèches"]}, {"n": 22, "items": ["rivets", "pince à rivets"]}, {"n": 23, "items": ["sardines", "pièces plastiques", "charnières IKEA"]}, {"n": 24, "items": ["pieds de lit en bois", "câble antenne TV", "câles plastiques"]}, {"n": 25, "items": ["équerres métalliques", "ponçage chaine", "verrous"]}, {"n": 26, "items": ["sacs poubelle", "ficelles"]}, {"n": 27, "items": ["papier de verre", "outils ponçage"]}, {"n": 28, "items": ["outil contour", "sangles", "papier de verre", "Lamellos"]}, {"n": 29, "items": ["sacs poubelle", "cheville / bouchons bois", "gaine plastique"]}, {"n": 30, "items": ["perceuse", "ciseaux à bois"]}], "gauche": [{"loc": "Meuble gauche · colonne gauche · rang 1", "items": ["outils tracteur", "goupilles", "courroies"]}, {"loc": "Meuble gauche · colonne droite · rang 1", "items": ["papiers outillage / tracteurs"]}, {"loc": "Meuble gauche · colonne gauche · rang 2", "items": ["pièces tracteur"]}, {"loc": "Meuble gauche · colonne droite · rang 2", "items": ["câbles électriques"]}, {"loc": "Meuble gauche · colonne gauche · rang 3", "items": ["pièces tracteur"]}, {"loc": "Meuble gauche · colonne droite · rang 3", "items": ["chaîne métallique", "loquets & verrous"]}, {"loc": "Meuble gauche · colonne gauche · rang 4", "items": ["plomberie"]}, {"loc": "Meuble gauche · colonne droite · rang 4", "items": ["arceau métallique", "câbles électriques"]}, {"loc": "Meuble gauche · colonne gauche · rang 5", "items": ["tuyauterie extérieure"]}, {"loc": "Meuble gauche · colonne droite · rang 5", "items": ["pièces métalliques", "charnières", "poignées portes"]}], "etageres": [{"loc": "Étagère haute · gauche", "items": ["huile tronconeuse", "melange essance tronconneuse"]}, {"loc": "Étagère haute · milieu", "items": ["nettoyant terre cutie", "antiverdissant pierres"]}, {"loc": "Étagère haute · droite", "items": ["graines jardin", "pate a bois", "peinture"]}, {"loc": "Étagère milieu · gauche", "items": ["agraffeuse", "ponceuse à bande", "perceuse", "scie circulaire", "set clefs à douille", "ponceuse électrique", "décapeur thermique", "scie sauteuse", "disqueuse meuleuse"]}, {"loc": "Étagère milieu · milieu", "items": ["huile bouleau", "huile teck", "piles usagée", "silicone liquide"]}, {"loc": "Étagère milieu · droite", "items": ["pinceaux", "rouleaux", "peinture"]}, {"loc": "Étagère basse · milieu", "items": ["brosses"]}, {"loc": "Étagère basse · droite", "items": ["peinture", "bombes de peinture"]}]};
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const places=[
+ ...D.tiroirs.map(t=>({loc:"Tiroir "+t.n,sort:t.n,items:t.items,t:"tiroir"})),
+ ...D.etageres.map(e=>({loc:e.loc,items:e.items,t:"etagere"})),
+ ...D.gauche.map(e=>({loc:e.loc,items:e.items,t:"gauche"}))];
+function hl(txt,terms){let h=esc(txt);const n=norm(txt);let ranges=[];
+ terms.forEach(t=>{let i=n.indexOf(t);while(i>-1){ranges.push([i,i+t.length]);i=n.indexOf(t,i+1)}});
+ if(!ranges.length)return h;ranges.sort((a,b)=>a[0]-b[0]);
+ let out="",p=0;for(const[a,b]of ranges){if(a<p)continue;out+=esc(txt.slice(p,a))+"<mark>"+esc(txt.slice(a,b))+"</mark>";p=b}
+ return out+esc(txt.slice(p))}
+const q=document.getElementById("q"),res=document.getElementById("res");
+function search(){const terms=norm(q.value).split(/\s+/).filter(Boolean);
+ if(!terms.length){res.className="mu";res.style.marginTop="10px";res.textContent="Tapez un mot pour trouver où c’est rangé.";return}
+ const out=[];for(const p of places){const hits=p.items.filter(i=>terms.every(t=>norm(i).includes(t)));
+  if(hits.length)out.push(`<div class="card"><span class="loc">${esc(p.loc)}</span>${hits.map(h=>`<div class="hit">${hl(h,terms)}</div>`).join("")}${p.items.length>hits.length?`<div class="mu" style="margin-top:6px">Aussi ici : ${esc(p.items.filter(i=>!hits.includes(i)).join(" · "))}</div>`:""}</div>`)}
+ res.className="";res.style.marginTop="0";res.innerHTML=out.length?out.join(""):'<div class="card mu">Rien trouvé. Essayez un mot plus court.</div>'}
+q.addEventListener("input",search);
+function card(p){return `<div class="card"><span class="loc">${esc(p.loc)}</span><ul>${p.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`}
+document.getElementById("s2").innerHTML=
+ "<h2>Meuble principal (30 tiroirs)</h2>"+places.filter(p=>p.t=="tiroir").map(card).join("")+
+ "<h2>Étagères</h2>"+places.filter(p=>p.t=="etagere").map(card).join("")+
+ "<h2>Meuble gauche</h2>"+places.filter(p=>p.t=="gauche").map(card).join("");
+function tab(n){for(const i of[1,2]){document.getElementById("s"+i).hidden=i!=n;document.getElementById("t"+i).setAttribute("aria-selected",i==n)}if(n==1)q.focus()}
+t1.onclick=()=>tab(1);t2.onclick=()=>tab(2);
+if(location.hash=="#liste")tab(2);
+</script>
+</body></html>
